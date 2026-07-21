@@ -1,0 +1,19 @@
+name: Docker Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t task-manager-app .
+
+      - name: Run pytest
+        run: docker run --rm task-manager-app pytest
